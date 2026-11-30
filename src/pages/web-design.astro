@@ -3,106 +3,240 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LessonCard from '../components/LessonCard.astro';
 import { webDesignLessons } from '../data/curriculum';
-
 ---
 
 <BaseLayout title="CURRICULUM // FASHION FORWARD" isIndex={false} version="Syllabus // V.01">
-  
   <link rel="stylesheet" href="/styles/manifesto.css" slot="head" />
-<style>
+
+  <style>
+
+
+    .typewriter-header-wrap {
+      margin-bottom: 20px;
+    }
+
+    .typewriter-sub-label {
+      font-family: monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #fff;
+      margin-bottom: 15px;
+      letter-spacing: 0.15em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 6px;
+      height: 1em;
+      background-color: #fff;
+      margin-left: 2px;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.1%, 100% { opacity: 0; }
+    }
+
+ 
+    .typewriter-header-wrap .typewriter-cta {
+      font-family: monospace;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      transition: opacity 0.2s ease;
+      margin-top: 20px;
+    }
+
+    .typewriter-header-wrap .typewriter-cta:hover {
+      opacity: 0.7;
+      text-decoration: none;
+    }
+
+    .typewriter-header-wrap .typewriter-cta::before {
+      content: "▶";
+      margin-right: 10px;
+      font-size: 0.6em;
+      color: #ffffff;
+    }
+
+    /* Editorial & Hero Styles */
+    .interview-article {
+      background: var(--bg-black, #0a0a0a);
+      min-height: 100vh;
+      padding: 40px 4% 100px 4%;
+    }
+
     .curriculum-hero {
-        padding: 120px 4% 80px 4%;
-        max-width: 1000px;
+      padding: 80px 4% 40px 4%;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .editorial-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      line-height: 0.9;
+      margin-bottom: 30px;
+      color: #facee2;
+    }
+
+    .editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .intro-block {
+      padding-left: 0;
+      margin-bottom: 20px;
+    }
+
+    .intro-block p.manifesto-snippet {
+      font-family: 'Inter', sans-serif;
+      font-size: 1.2rem;
+      line-height: 1.7;
+      color: rgba(255, 255, 255, 0.9);
+      text-transform: none;
+      max-width: 600px;
+    }
+
+    .article-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border-gray);
+      padding-bottom: 20px;
+      margin-bottom: 60px;
+      margin-top: 40px;
     }
 
     .lesson-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-        width: 100%;
-        border-top: 1px solid var(--border-gray);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      width: 100%;
+      border-top: 1px solid var(--border-gray);
+      max-width: 1400px;
+      margin: 0 auto;
     }
 
     .project-cta {
-        padding: 100px 4%;
-        text-align: center;
-        border-bottom: 1px solid var(--border-gray);
+      padding: 100px 4%;
+      text-align: center;
+      border-bottom: 1px solid var(--border-gray);
     }
 
     .gold-box {
-        border: 2px solid #e41e81;
-        padding: 60px 20px;
-        max-width: 900px;
-        margin: 0 auto;
+      border: 2px solid var(--pink-soft);
+      padding: 60px 20px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
+    /* Responsive Stacking */
     @media (max-width: 768px) {
-        .lesson-grid { grid-template-columns: 1fr; }
+      .article-meta-bar {
+        margin-bottom: 40px;
+      }
+      .lesson-grid {
+        grid-template-columns: 1fr;
+      }
+      .intro-block p.manifesto-snippet {
+        font-size: 1.1rem;
+      }
     }
-.editorial-title {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 0.9;
-    margin-bottom: 30px;
-    color: #facee2;
-}
+  </style>
 
-.manifesto-snippet {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 40px;
-    text-transform: none;
-    color: #ffffff;
-    max-width: 450px;
-}
-
-
-.founder-stats {
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    color: #e41e81;
-}
-/* RESPONSIVE */
-@media (max-width: 900px) {
-    
-    .manifesto-snippet {
-        margin: 0 auto 30px auto;
-    }
-}
-</style>
-
-  <section class="curriculum-hero">
-    <p class="founder-stats">THE EXCLUSIVE P.C.C. PROGRAM</p>
-    <h1 class="editorial-title">Fashion Forward<br>Responsive Web Design</h1>
-    <p class="manifesto-snippet">
-      A four-part journey designed for the girly-girl who refuses to choose between her aesthetic and her ambition. 
-      Master the technical skills to bring your wildest dreams to life. Screw printing out "hello world." It's time to lead the culture. 
-    </p>
-    <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/" target="_blank" class="cta-btn" style="margin-top: 20px; display: inline-block;">
-        ACCESS TEXTBOOK
-    </a>
-  </section>
-
-  <div class="lesson-grid">
-    {webDesignLessons.map((lesson) => (
-      <LessonCard {...lesson} />
-    ))}
-  </div>
-
-<section class="project-cta">
-    <div class="gold-box shatter-container">
-        <div class="glass-shard-overlay">
-            <span class="shatter-text">UNLOCK CERTIFICATION</span>
+  <article class="interview-article">
+    <!-- HERO SECTION -->
+    <section class="curriculum-hero editorial-content">
+      <div class="typewriter-sub-label">
+        <span>◆</span> THE EXCLUSIVE P.C.C. PROGRAM
+      </div>
+      <h1 class="editorial-title">Fashion Forward<br>Responsive Web Design</h1>
+      
+      <div class="editorial-grid">
+        <div class="intro-block">
+          <p class="manifesto-snippet">
+            A four-part journey designed for the girly-girl who refuses to choose between her aesthetic and her ambition. 
+            Master the technical skills to bring your wildest dreams to life. Screw printing out "hello world." It's time to lead the culture. 
+          </p>
+          
+          <!-- Typewriter Access Textbook Link -->
+          <div class="typewriter-header-wrap">
+            <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/" target="_blank" rel="noopener noreferrer" class="typewriter-cta" data-text="Access Textbook">
+              <span class="typewriter-text"></span><span class="cursor"></span>
+            </a>
+          </div>
         </div>
-        <h2 style="font-family: 'Archivo Black'; font-size: 2.5rem; margin-bottom: 15px;">THE SHOWROOM</h2>
+      </div>
+    </section>
+
+    <div class="article-meta-bar"></div>
+
+    <!-- LESSON GRID -->
+    <div id="curriculum-grid" class="lesson-grid">
+      {webDesignLessons.map((lesson) => (
+        <LessonCard {...lesson} />
+      ))}
+    </div>
+
+    <!-- PROJECT CTA SECTION -->
+    <section class="project-cta">
+      <div class="gold-box shatter-container">
+        <div class="glass-shard-overlay">
+          <span class="shatter-text">UNLOCK CERTIFICATION</span>
+        </div>
+        <h2 style="font-family: 'Archivo Black', sans-serif; font-size: 2.5rem; margin-bottom: 15px;">THE SHOWROOM</h2>
         <p style="text-transform: none; max-width: 600px; margin: 0 auto 30px auto; opacity: 0.9;">
           To earn the <strong>Fashion Forward Responsive Web Design Certificate</strong>, students must build a fully responsive, 
-            multi-page personal lookbook and a product landing page that passes the P.C.C. Design & Logic Philosophy.
-<a href="/certificate"  class="cta-btn" style="margin-top: 40px;">
-       CLAIM MY CERTIFICATE
-    </a>
+          multi-page personal lookbook and a product landing page that passes the P.C.C. Design & Logic Philosophy.
         </p>
-       
-    </div>
-  </section>
+        <a href="/certificate" class="cta-btn" style="margin-top: 40px; display: inline-block;">
+          CLAIM MY CERTIFICATE
+        </a>
+      </div>
+    </section>
+  </article>
 
+  <!-- Typewriter Observer Client Script -->
+  <script is:inline>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cta = document.querySelector(".typewriter-cta");
+      if (!cta) return;
+
+      const textSpan = cta.querySelector(".typewriter-text");
+      const fullText = cta.getAttribute("data-text") || "";
+      let charIndex = 0;
+      let isTyping = false;
+
+      function typeWriter() {
+        if (charIndex < fullText.length) {
+          textSpan.textContent += fullText.charAt(charIndex);
+          charIndex++;
+          setTimeout(typeWriter, 55);
+        }
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting && !isTyping) {
+            isTyping = true;
+            typeWriter();
+          }
+        });
+      }, { threshold: 0.3 });
+
+      observer.observe(cta);
+    });
+  </script>
 </BaseLayout>
