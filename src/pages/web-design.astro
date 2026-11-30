@@ -12,7 +12,8 @@ import { webDesignLessons } from '../data/curriculum';
 <style>
     .curriculum-hero {
         padding: 120px 4% 80px 4%;
-        max-width: 1000px;
+        max-width: 750px;
+        font-family: monospace, sans-serif;
     }
 
     .lesson-grid {
@@ -38,48 +39,106 @@ import { webDesignLessons } from '../data/curriculum';
     @media (max-width: 768px) {
         .lesson-grid { grid-template-columns: 1fr; }
     }
-.editorial-title {
-    font-family: 'Archivo Black', sans-serif;
-    font-size: clamp(2.5rem, 6vw, 4.5rem);
-    line-height: 0.9;
-    margin-bottom: 30px;
-    color: #facee2;
-}
 
-.manifesto-snippet {
-    font-size: 1.1rem;
-    line-height: 1.6;
-    margin-bottom: 40px;
-    text-transform: none;
-    color: #ffffff;
-    max-width: 450px;
-}
-
-
-.founder-stats {
-    font-size: 0.7rem;
-    letter-spacing: 2px;
-    color: #e41e81;
-}
-/* RESPONSIVE */
-@media (max-width: 900px) {
-    
-    .manifesto-snippet {
-        margin: 0 auto 30px auto;
+    .editorial-title {
+        font-family: 'Archivo Black', monospace, sans-serif;
+        font-size: clamp(1.2rem, 3vw, 1.8rem);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 40px;
+        color: #facee2;
     }
-}
+
+    .manifesto-snippet {
+        font-size: 1.05rem;
+        line-height: 1.7;
+        margin-bottom: 35px;
+        color: #ffffff;
+        max-width: 680px;
+        letter-spacing: 0.5px;
+    }
+
+    .manifesto-snippet a {
+        color: #ffffff;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+
+    .manifesto-snippet a:hover {
+        color: #facee2;
+    }
+
+    .hero-actions {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .btn-brutalist {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        border: 1px solid #ffffff;
+        color: #ffffff;
+        padding: 6px 14px;
+        font-family: monospace, sans-serif;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        text-decoration: none;
+        background: transparent;
+        transition: all 0.2s ease;
+    }
+
+    .btn-brutalist:hover {
+        background: #e41e81;
+        border-color: #e41e81;
+        color: #ffffff;
+    }
+
+    .btn-brutalist .arrow {
+        font-size: 0.7rem;
+    }
+
+    .hero-link {
+        color: #ffffff;
+        font-family: monospace, sans-serif;
+        font-size: 0.9rem;
+        text-decoration: none;
+        margin-left: 10px;
+    }
+
+    .hero-link:hover {
+        text-decoration: underline;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+        .manifesto-snippet {
+            margin: 0 auto 30px auto;
+        }
+    }
 </style>
 
   <section class="curriculum-hero">
-    <p class="founder-stats">THE EXCLUSIVE P.C.C. PROGRAM</p>
-    <h1 class="editorial-title">Fashion Forward<br>Responsive Web Design</h1>
+    <h1 class="editorial-title">THE EXCLUSIVE P.C.C. PROGRAM</h1>
     <p class="manifesto-snippet">
-      A four-part journey designed for the girly-girl who refuses to choose between her aesthetic and her ambition. 
-      Master the technical skills to bring your wildest dreams to life. Screw printing out "hello world." It's time to lead the culture. 
+      To give you a fashion-forward edge in web development, this course covers 
+      responsive web design tailored for the girly-girl who refuses to choose between 
+      her aesthetic and her ambition. For more details on our design logic or to explore 
+     the world of P.C.C., view our <a href="/diary">Diary</a> and <a href="/pcc-world">P.C.C. WORLD</a>.
     </p>
-    <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/" target="_blank" class="cta-btn" style="margin-top: 20px; display: inline-block;">
-        ACCESS TEXTBOOK
-    </a>
+
+    <div class="hero-actions">
+      <a href="https://www.freecodecamp.org/learn/responsive-web-design-v9/" target="_blank" class="btn-brutalist">
+        <span class="arrow">▶</span>ACCESS TEXTBOOK
+      </a>
+      <a href="/curriculum" class="btn-brutalist">
+        <span class="arrow">▶</span>CURRICULUM
+      </a>
+  
+    </div>
   </section>
 
   <div class="lesson-grid">
