@@ -7,13 +7,19 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   
   <link rel="stylesheet" href="/styles/manifesto.css" slot="head" />
 
-  <span slot="hero-title">Lead The Culture</span>
+  <!-- Typewriter Header -->
+  <div slot="hero-title" class="typewriter-header-wrap">
+
+    <div class="editorial-content">
+      <span class="typewriter-cta" data-text="LEAD THE CULTURE">
+        <span class="typewriter-text"></span><span class="cursor"></span>
+      </span>
+    </div>
+  </div>
 
   <div class="grid-section">
     <div class="grid-item vacuum-seal-container">
-        <div class="plastic-wrap">
-           
-        </div>
+        <div class="plastic-wrap"></div>
         <div class="grid-content-wrapper">
             <span class="code-snip">function deploy() &#123;</span>
             <h2>SYSTEM ARCHITECTURE</h2>
@@ -35,5 +41,45 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
     </div>
   </div>
+
+  <!-- Styles -->
+  <style>
+    .typewriter-header-wrap {
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+  
+
+    .cursor {
+      display: inline-block;
+      width: 8px;
+      height: 0.9em;
+      background-color: var(--pink-soft, #facee2);
+      margin-left: 2px;
+      animation: blink 1s infinite;
+      vertical-align: middle;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50.1%, 100% { opacity: 0; }
+    }
+
+    .typewriter-header-wrap .typewriter-cta {
+      font-family: 'Archivo Black', sans-serif;
+      font-size: clamp(2rem, 5vw, 4.2rem);
+      line-height: 0.9;
+      letter-spacing: -1px;
+      color: var(--pink-soft, #facee2);
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      text-transform: uppercase;
+    }
+  </style>
+
+
+  <script src="/scripts/typewriter.js"></script>
 
 </BaseLayout>
