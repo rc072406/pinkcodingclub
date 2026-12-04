@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import '../styles/manifesto.css';
+import '../styles/lessons.css';
 ---
 
 <BaseLayout title="HTML FABRIC // P.C.C." isIndex={false} showHero={true} version="HTML: The Editorial Skeleton // V.01">
@@ -265,73 +266,4 @@ We spin up our custom structural grid out of an primary &lt;table&gt; element, s
   </section>
 </BaseLayout>
 
-<style>
-    .lesson-container {
-        display: flex;
-        flex-direction: column;
-        padding-left: 80px; 
-    }
 
-    /* Sticky Side Nav */
-    .lesson-nav {
-        position: fixed;
-        left: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-        display: flex;
-        flex-direction: column;
-        gap: 20px;
-        z-index: 100;
-    }
-
-    .lesson-nav a {
-        color: #e41e81;
-        text-decoration: none;
-        font-family: monospace;
-        font-size: 0.8rem;
-        font-weight: bold;
-        transition: 0.3s;
-    }
-
-    .lesson-nav a:hover {
-        color: #facee2;
-        text-shadow: 0 0 10px #e41e81;
-    }
-
-    /* Photo Guides */
-    .photo-guide {
-        margin: 40px 0;
-        border: 1px solid #333;
-        padding: 10px;
-    }
-
- .guide-image {
-        width: 100%;
-        height: auto;
-        max-height: 400px;
-        object-fit: contain; 
-        background: #111; 
-        display: block;
-        border: 1px dashed #e41e81;
-    }
-
-    .guide-label {
-        display: block;
-        font-size: 0.6rem;
-        margin-top: 10px;
-        color: #e41e81;
-        letter-spacing: 2px;
-    }
-
-    .resource-links {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-        gap: 15px;
-        margin: 40px 0;
-    }
-
-    @media (max-width: 768px) {
-        .lesson-container { padding-left: 0; }
-        .lesson-nav { display: none; } /* Hide sidebar on mobile */
-    }
-</style>
