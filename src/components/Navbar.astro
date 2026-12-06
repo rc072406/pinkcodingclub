@@ -58,88 +58,68 @@ const formatUrl = (path) => `${base.replace(/\/$/, '')}/${path}`;
 </div>
 
 <script>
-  /* --- ISLAND LOGIC --- */
   let scrollPosition = 0;
 
   const initMenu = () => {
-    const menuBtn = document.getElementById('menu-btn');
-    const closeBtn = document.getElementById('close-menu-btn');
-    const overlay = document.getElementById('nav-overlay');
+    const menuBtn = document.querySelector('#menu-btn');
+    const closeBtn = document.querySelector('#close-menu-btn');
+    const overlay = document.querySelector('#nav-overlay');
 
-    if (!menuBtn || !overlay || !closeBtn) return;
+    if (!menuBtn || !closeBtn || !overlay) return;
+    if (overlay.dataset.initialized === 'true') return;
+    overlay.dataset.initialized = 'true';
 
-    const toggleMenu = (state) => {
-      const isActive = state !== undefined ? state : !overlay.classList.contains('active');
+    const toggleMenu = (open) => {
+      const isActive =
+        open ?? !overlay.classList.contains('active');
 
       if (isActive) {
         scrollPosition = window.scrollY;
         document.body.style.position = 'fixed';
         document.body.style.top = `-${scrollPosition}px`;
-        document.body.style.width = '100%';
         document.body.style.overflow = 'hidden';
-
-        document.querySelector('nav')?.classList.remove('nav-hidden');
       } else {
         document.body.style.position = '';
         document.body.style.top = '';
-        document.body.style.width = '';
         document.body.style.overflow = '';
-        window.scrollTo(0, scrollPosition);
+        window.scrollTo({ top: scrollPosition });
       }
 
       menuBtn.classList.toggle('active', isActive);
       overlay.classList.toggle('active', isActive);
     };
 
-    const newMenuBtn = menuBtn.cloneNode(true);
-    menuBtn.parentNode.replaceChild(newMenuBtn, menuBtn);
-    
-    const newCloseBtn = closeBtn.cloneNode(true);
-    closeBtn.parentNode.replaceChild(newCloseBtn, closeBtn);
+    menuBtn.onclick = () => toggleMenu();
+    closeBtn.onclick = () => toggleMenu(false);
 
-    newMenuBtn.addEventListener('click', () => toggleMenu());
-    newCloseBtn.addEventListener('click', () => toggleMenu(false));
-
-    document.querySelectorAll('.overlay-content a').forEach(link => {
-      link.addEventListener('click', () => toggleMenu(false));
+    overlay.querySelectorAll('a').forEach((link) => {
+      link.onclick = () => toggleMenu(false);
     });
   };
 
-  /* --- SMART SCROLL LOGIC --- */
   let lastScrollY = window.scrollY;
 
   const handleScroll = () => {
     const nav = document.querySelector('nav');
-    const overlay = document.getElementById('nav-overlay');
-    
-    if (!nav) return;
-    if (overlay && overlay.classList.contains('active')) return;
+    const overlay = document.querySelector('#nav-overlay');
 
-    const currentScrollY = window.scrollY;
+    if (!nav || overlay?.classList.contains('active')) return;
 
-    if (currentScrollY > lastScrollY && currentScrollY > 50) {
-      nav.classList.add('nav-hidden');
-    } else {
-      nav.classList.remove('nav-hidden');
-    }
+    const down = window.scrollY > lastScrollY;
+    nav.classList.toggle(
+      'nav-hidden',
+      down && window.scrollY > 50
+    );
 
-    lastScrollY = currentScrollY;
+    lastScrollY = window.scrollY;
   };
 
   initMenu();
-  window.removeEventListener('scroll', handleScroll);
-  window.addEventListener('scroll', handleScroll);
+  window.addEventListener('scroll', handleScroll, { passive: true });
 
   document.addEventListener('astro:after-swap', () => {
     initMenu();
-    lastScrollY = window.scrollY; 
-  });
-
-  document.addEventListener('astro:before-preparation', () => {
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.width = '';
-    document.body.style.overflow = '';
+    lastScrollY = window.scrollY;
   });
 </script>
 
