@@ -59,68 +59,57 @@ const formatUrl = (path) => `${base.replace(/\/$/, '')}/${path}`;
 
 <script>
   let scrollPosition = 0;
+  let lastScrollY = window.scrollY;
 
-  const initMenu = () => {
-    const menuBtn = document.querySelector('#menu-btn');
-    const closeBtn = document.querySelector('#close-menu-btn');
-    const overlay = document.querySelector('#nav-overlay');
+  const menuBtn = document.querySelector('#menu-btn');
+  const closeBtn = document.querySelector('#close-menu-btn');
+  const overlay = document.querySelector('#nav-overlay');
 
-    if (!menuBtn || !closeBtn || !overlay) return;
-    if (overlay.dataset.initialized === 'true') return;
-    overlay.dataset.initialized = 'true';
+  const toggleMenu = (open) => {
+    if (!menuBtn || !overlay) return;
 
-    const toggleMenu = (open) => {
-      const isActive =
-        open ?? !overlay.classList.contains('active');
+    const isActive = open ?? !overlay.classList.contains('active');
 
-      if (isActive) {
-        scrollPosition = window.scrollY;
-        document.body.style.position = 'fixed';
-        document.body.style.top = `-${scrollPosition}px`;
-        document.body.style.overflow = 'hidden';
-      } else {
-        document.body.style.position = '';
-        document.body.style.top = '';
-        document.body.style.overflow = '';
-        window.scrollTo({ top: scrollPosition });
-      }
+    if (isActive) {
+      scrollPosition = window.scrollY;
+      document.body.style.position = 'fixed';
+      document.body.style.top = `-${scrollPosition}px`;
+      document.body.style.width = '100%';
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.position = '';
+      document.body.style.top = '';
+      document.body.style.width = '';
+      document.body.style.overflow = '';
+      window.scrollTo(0, scrollPosition);
+      lastScrollY = scrollPosition;
+    }
 
-      menuBtn.classList.toggle('active', isActive);
-      overlay.classList.toggle('active', isActive);
-    };
-
-    menuBtn.onclick = () => toggleMenu();
-    closeBtn.onclick = () => toggleMenu(false);
-
-    overlay.querySelectorAll('a').forEach((link) => {
-      link.onclick = () => toggleMenu(false);
-    });
+    menuBtn.classList.toggle('active', isActive);
+    overlay.classList.toggle('active', isActive);
   };
 
-  let lastScrollY = window.scrollY;
+  menuBtn?.addEventListener('click', () => toggleMenu());
+  closeBtn?.addEventListener('click', () => toggleMenu(false));
+
+  overlay?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => toggleMenu(false));
+  });
 
   const handleScroll = () => {
     const nav = document.querySelector('nav');
-    const overlay = document.querySelector('#nav-overlay');
 
     if (!nav || overlay?.classList.contains('active')) return;
 
-    const down = window.scrollY > lastScrollY;
+    const currentScrollY = window.scrollY;
     nav.classList.toggle(
       'nav-hidden',
-      down && window.scrollY > 50
+      currentScrollY > lastScrollY && currentScrollY > 50
     );
-
-    lastScrollY = window.scrollY;
+    lastScrollY = currentScrollY;
   };
 
-  initMenu();
   window.addEventListener('scroll', handleScroll, { passive: true });
-
-  document.addEventListener('astro:after-swap', () => {
-    initMenu();
-    lastScrollY = window.scrollY;
-  });
 </script>
 
 <style>
