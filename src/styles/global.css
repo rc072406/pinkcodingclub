@@ -47,15 +47,6 @@
 
  
 
-        @media (max-width: 768px) {
-    .copyright-footer { flex-direction: column; 
-                       gap: 10px; 
-                       text-align: left; 
-                      padding: 20px 4% 20px 4%;}
-    
-   
-}
- 
 
         * {
             margin: 0;
