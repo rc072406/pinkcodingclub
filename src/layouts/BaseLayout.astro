@@ -62,7 +62,7 @@ const {
     <slot name="head" /> 
 </head>
 <body class={isIndex ? "index-page" : "sub-page"}>
-
+ <div class="page-shell">
     <Navbar />
 
     {showHero && (
@@ -74,6 +74,7 @@ const {
     <main>
         <slot />
     </main>
+ </div>
 
     <footer class="copyright-footer">
         <div class="footer-left">&copy;{new Date().getFullYear()} PINK CODING CLUB. ALL RIGHTS RESERVED.
