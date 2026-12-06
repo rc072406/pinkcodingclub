@@ -58,6 +58,7 @@
     z-index: 2;
     margin-bottom: 240px;
     background: var(--bg-black);
+    border-bottom: 1px solid var(--border-gray);
 }
 
 @media (max-width: 768px) {
