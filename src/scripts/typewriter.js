@@ -1,28 +1,28 @@
-document.addEventListener("DOMContentLoaded", () => {
-    const cta = document.querySelector(".editorial-content .typewriter-cta");
-    if (!cta) return;
+    document.addEventListener("DOMContentLoaded", () => {
+        const cta = document.querySelector(".typewriter-cta");
+        if (!cta) return;
 
-    const textSpan = cta.querySelector(".typewriter-text");
-    const fullText = cta.getAttribute("data-text") || "";
-    let charIndex = 0;
-    let isTyping = false;
+        const textSpan = cta.querySelector(".typewriter-text");
+        const fullText = cta.getAttribute("data-text") || "";
+        let charIndex = 0;
+        let isTyping = false;
 
-    function typeWriter() {
-        if (charIndex < fullText.length) {
-            textSpan.textContent += fullText.charAt(charIndex);
-            charIndex++;
-            setTimeout(typeWriter, 50); // Typing speed (ms per letter)
-        }
-    }
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !isTyping) {
-                isTyping = true;
-                typeWriter();
+        function typeWriter() {
+            if (charIndex < fullText.length) {
+                textSpan.textContent += fullText.charAt(charIndex);
+                charIndex++;
+                setTimeout(typeWriter, 80); // Speed of typing per letter (ms)
             }
-        });
-    }, { threshold: 0.3 });
+        }
 
-    observer.observe(cta);
-});
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !isTyping) {
+                    isTyping = true;
+                    typeWriter();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(cta);
+    });
