@@ -1,6 +1,11 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
 :root {
---pink-hot: #e41e81;       /* Action / Structural Outlines / Glitches / Beams */
+    --pink-hot: #e41e81;       /* Action / Structural Outlines / Glitches / Beams */
     --pink-mid: #f3a6c9;       /* Gradient Bridge */
     --pink-soft: #facee2;      /* Primary Editorial Text / Ambient Typography */
     
@@ -8,15 +13,23 @@
     --bg-black: #000000;
     --text-white: #ffffff;
     --border-gray: #333333;
-  font-family: Inter, sans-serif;
-  font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
+    font-family: Inter, sans-serif;
+    font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
+
 @supports (font-variation-settings: normal) {
-  :root { font-family: InterVariable, sans-serif; }
+    :root { font-family: InterVariable, sans-serif; }
 }
 
-
-
+body {
+    background-color: var(--bg-black);
+    color: #facee2;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
 
 .copyright-footer {
     position: fixed;
@@ -24,66 +37,64 @@
     right: 0;
     bottom: 0;
     z-index: 0;
-    min-height: 240px;
+    min-height: 340px; 
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
-    padding: 2rem;
+    padding: 3rem;
     background: var(--bg-black);
 }
 
-
 .footer-left {
-  flex: 1 1 50%;
-  max-width: 600px;
+    flex: 1 1 50%;
+    max-width: 600px;
 }
 
 .footer-statement {
-  font-family: 'Archivo Black', sans-serif;
-  font-size: clamp(2rem, 4vw, 3.5rem);
-  color: var(--pink-soft);
-  text-transform: uppercase;
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.5rem);
+    color: var(--pink-soft);
+    text-transform: uppercase;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
 }
 
-
 .footer-right {
-  flex: 0 0 auto;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-end;
-  text-align: right;
-  gap: 2.5rem;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.85rem;
-  color: var(--pink-soft);
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    text-align: right;
+    gap: 2.5rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.85rem;
+    color: var(--pink-soft);
 }
 
 .footer-credits {
-  line-height: 1.6;
+    line-height: 1.6;
 }
 
 .footer-link {
-  text-decoration: none;
-  color: var(--border-gray);
-  transition: color 0.2s ease;
+    text-decoration: none;
+    color: var(--border-gray);
+    transition: color 0.2s ease;
 }
 
 .footer-link:hover {
-  color: var(--pink-hot);
+    color: var(--pink-hot);
 }
 
 .footer-copyright {
-  opacity: 0.8;
-  letter-spacing: 0.05em;
+    opacity: 0.8;
+    letter-spacing: 0.05em;
 }
 
 .page-shell {
     position: relative;
     z-index: 2;
-    margin-bottom: 240px;
+    margin-bottom: 340px; 
     background: var(--bg-black);
     border-bottom: 1px solid var(--border-gray);
 }
@@ -92,46 +103,28 @@
     .copyright-footer {
         flex-direction: column;
         align-items: flex-start;
+        justify-content: flex-start;
         gap: 1.5rem;
-        min-height: 320px;
-        padding: 1.5rem;
+        min-height: 420px; 
+        padding: 2rem 1.5rem;
     }
 
-  .footer-left {
-    flex: 1 1 100%;
-    max-width: 100%;
-  }
+    .footer-left {
+        flex: 1 1 100%;
+        max-width: 100%;
+    }
 
-  .footer-statement {
-    font-size: clamp(1.75rem, 7vw, 2.5rem);
-  }
+    .footer-statement {
+        font-size: clamp(1.75rem, 7vw, 2.5rem);
+    }
 
-  .footer-right {
-    text-align: left;
-    align-items: flex-start;
-    gap: 1.5rem;
-  }
+    .footer-right {
+        text-align: left;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
 
     .page-shell {
-        margin-bottom: 320px;
+        margin-bottom: 420px; 
     }
 }
-
- 
-
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--bg-black);
-            color: #facee2;
-            font-family: 'Inter', sans-serif;
-            text-transform: uppercase;
-            min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-        }
