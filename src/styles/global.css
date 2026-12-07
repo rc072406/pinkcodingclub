@@ -78,13 +78,10 @@ body {
 
 .footer-link {
     text-decoration: none;
-    color: var(--border-gray);
-    transition: color 0.2s ease;
+    color: var(--soft-pink);
 }
 
-.footer-link:hover {
-    color: var(--pink-hot);
-}
+
 
 .footer-copyright {
     opacity: 0.8;
