@@ -1,4 +1,4 @@
-/* --- Typewriter Header Styles --- */
+/* --- Typewriter Header Styles (Unchanged) --- */
 .typewriter-header-wrap {
   margin-bottom: 40px;
 }
@@ -15,7 +15,7 @@
   gap: 8px;
 }
 
-/* --- Typewriter Cursor Style --- */
+/* --- Typewriter Cursor Style (Unchanged) --- */
 .cursor {
   display: inline-block;
   width: 8px;
@@ -45,6 +45,58 @@
   content: "▶";
   margin-right: 12px;
   font-size: 0.6em;
+}
+
+/* --- Half-and-Half Editorial Split --- */
+.editorial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  align-items: stretch;
+  padding-top: 70px;
+}
+
+.editorial-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 520px;
+  max-width: none;
+  margin: 0;
+  overflow: hidden;
+}
+
+.editorial-visual .card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+
+.editorial-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px 7%;
+}
+
+/* --- Article Details --- */
+.intro-block {
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.intro-block p {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  text-transform: none;
+  max-width: 560px;
 }
 
 /* --- Socials Section --- */
@@ -113,44 +165,6 @@
   margin-top: 60px;
 }
 
-.editorial-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.2fr;
-  gap: 80px;
-  max-width: 1400px;
-  margin: 60px auto 0 auto;
-  align-items: center;
-}
-
-.editorial-visual {
-  position: relative;
-  width: 100%;
-  max-width: 380px; 
-  margin: 0 auto;
-}
-
-.editorial-visual .card-img {
-  width: 100%;
-  height: auto; 
-  object-fit: cover;
-  display: block;
-}
-
-/* --- Article Details --- */
-.intro-block {
-  padding-left: 30px;
-  margin-bottom: 60px;
-}
-
-.intro-block p {
-  font-family: 'Inter', sans-serif;
-  font-size: 1.2rem;
-  line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
-  text-transform: none;
-  max-width: 600px;
-}
-
 /* Transcript Section Styles */
 .transcript-section {
   max-width: 1000px;
@@ -195,8 +209,8 @@ a, u {
 
 /* Responsive Stacking */
 @media (max-width: 1024px) {
-  .editorial-grid {
-    gap: 40px;
+  .editorial-content {
+    padding: 48px 5%;
   }
 }
 
@@ -209,6 +223,14 @@ a, u {
   }
   .editorial-grid {
     grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  .editorial-visual {
+    height: 420px;
+    min-height: 320px;
+  }
+  .editorial-content {
+    padding: 40px 5%;
   }
   .intro-block {
     padding-left: 0;
@@ -219,17 +241,17 @@ a, u {
   .qa-block {
     padding: 25px;
   }
-
-
 }
+
 @media (max-width: 420px) {
   .sticky-note {
     right: 0;
   }
 }
+
 @media (min-width: 428px) {
   .card-num {
-    font-size: 1.85rem; 
-    padding: 8px 18px 6px 14px; 
+    font-size: 1.85rem;
+    padding: 8px 18px 6px 14px;
   }
 }
