@@ -1,26 +1,20 @@
 ---
 // src/components/Hero.astro
-const { isIndex = false, version = "V.01" } = Astro.props;
+const { version = "V.01" } = Astro.props;
 ---
 
-<section class={`hero ${isIndex ? 'index-hero' : 'sub-hero'}`}>
+<section class="hero index-hero">
     
     <p class="version-tag">{version}</p>
     
     <div class="hero-container">
-        {isIndex ? (
-            <>
-                <h1>PINK<br>CODING<br>CLUB</h1>
-                <div class="hero-sub">
-                    <p class="tagline">Hyper-technical education for the girls and non-binary icons who lead the culture. No compromises.</p>
-                    <a href="/the-club" class="typewriter-cta hero-cta" data-text="ENTER CLUB">
-                        <span class="typewriter-text"></span><span class="cursor"></span>
-                    </a>
-                </div>
-            </>
-        ) : (
-            <h1><slot name="hero-title" /></h1>
-        )}
+        <h1>PINK<br>CODING<br>CLUB</h1>
+        <div class="hero-sub">
+            <p class="tagline">Hyper-technical education for the girls and non-binary icons who lead the culture. No compromises.</p>
+            <a href="/the-club" class="typewriter-cta hero-cta" data-text="ENTER CLUB">
+                <span class="typewriter-text"></span><span class="cursor"></span>
+            </a>
+        </div>
     </div>
 </section>
 
@@ -65,13 +59,6 @@ const { isIndex = false, version = "V.01" } = Astro.props;
         margin-top: 10px;
         margin-bottom: 35px;
         text-transform: uppercase;
-    }
-
-    .sub-hero h1 {
-        font-family: 'Archivo Black', sans-serif;
-        font-size: clamp(3.5rem, 12vw, 9.5rem);
-        line-height: 0.82;
-        letter-spacing: -0.04em;
     }
 
 
@@ -129,12 +116,6 @@ const { isIndex = false, version = "V.01" } = Astro.props;
             line-height: 0.82;
             letter-spacing: -0.035em;
             margin-bottom: 28px;
-        }
-
-        .sub-hero h1 {
-            font-size: clamp(3rem, 12vw, 6rem);
-            line-height: 0.83;
-            letter-spacing: -0.03em;
         }
 
         .hero-cta {
