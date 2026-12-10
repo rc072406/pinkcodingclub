@@ -5,18 +5,18 @@ import '../styles/manifesto.css';
 ---
 
 <BaseLayout title="CURRICULUM // PINK CODING CLUB" 
-isIndex={false} 
-showHero={true} 
+
+
  description="Explore Pink Coding Club’s curriculum in backend development, web design, and UI/UX—learning computer science through fashion, art, and design." 
-version="Curriculum // V.01">
+>
   
 
-
-  <span slot="hero-title">Lead 
-The
-Culture
-</span>
-
+<section class="hero">
+    <div class="hero-container">
+      <div class="version-tag">Curriculum // V.01</div>
+      <h1>Lead<br />The<br />Culture</h1>
+    </div>
+  </section>
   <div class="grid-section">
     <div class="grid-item vacuum-seal-container">
         <div class="plastic-wrap">
@@ -45,3 +45,56 @@ Culture
   </div>
 
 </BaseLayout>
+<style>
+.hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 100px 4% 60px 4%;
+    border-bottom: 1px solid var(--border-gray);
+    overflow: hidden;
+    background: black;
+    will-change: transform;
+    -webkit-backface-visibility: hidden;
+    min-height: auto;
+    overscroll-behavior: none;
+}
+
+.hero-container,
+.version-tag {
+    position: relative;
+    z-index: 2;
+}
+
+.version-tag {
+    font-size: 0.7rem;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+
+.sub-hero h1 {
+    font-family: 'Archivo Black', sans-serif;
+    font-size: clamp(3.5rem, 12vw, 9.5rem);
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        padding-top: calc(90px + env(safe-area-inset-top, 0px));
+        padding-bottom: 40px;
+        padding-left: 4%;
+        padding-right: 4%;
+        justify-content: flex-start;
+    }
+
+    .sub-hero h1 {
+        font-size: clamp(3rem, 12vw, 6rem);
+        line-height: 0.83;
+        letter-spacing: -0.03em;
+    }
+}
+</style>
