@@ -22,20 +22,26 @@
 }
 
 .typewriter-header-wrap .typewriter-cta {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  padding-left: calc(1em + 12px); 
   font-size: clamp(2rem, 3.5vw, 3.2rem);
   line-height: 1.1;
   letter-spacing: -1px;
   color: var(--pink-soft);
-  display: inline-flex;
-  align-items: center;
-  width: 100%;
 }
 
 .typewriter-header-wrap .typewriter-cta::before {
   content: "▶";
-  margin-right: 12px;
+  position: absolute;
+  left: 0;
+  top: 0;
   font-size: 1em;
+  line-height: 1.1;
 }
+
 
 
 .interview-article {
