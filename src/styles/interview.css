@@ -24,7 +24,6 @@
   display: block;
   box-sizing: border-box;
   width: 100%;
-  padding-left: calc(1em + 12px);
   font-size: clamp(2rem, 3.5vw, 3.2rem);
   line-height: 1.1;
   letter-spacing: -1px;
