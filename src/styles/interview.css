@@ -8,7 +8,7 @@
   display: inline-block;
   width: 8px;
   height: 1em;
-  background-color: #fff;
+  background-color: var(--pink-soft);
   margin-left: 2px;
   animation: blink 1s infinite;
   vertical-align: middle;
