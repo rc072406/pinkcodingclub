@@ -211,15 +211,6 @@ color: var(--bg-black, #000);
   font-weight: 400;
   text-transform: uppercase;
 }
-.decor-quote {
-  font-size: 7rem;
-  line-height: 1;
-  color: var(--bg-black, #000);
-  opacity: 0.2;
-  margin-bottom: -2.5rem;
-  margin-left: -0.5rem;
-  user-select: none;
-}
 
 
 /* --- Socials / Archival Section (Unchanged) --- */
