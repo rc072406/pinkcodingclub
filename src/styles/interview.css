@@ -313,12 +313,9 @@ a, u {
     grid-template-columns: 1fr;
   }
 
-  .qa-block--split .qa-split-copy {
-    padding: 40px 24px;
-  }
+
 
   .qa-block--split .qa-split-media {
-    padding: 40px 24px;
     min-height: 260px;
   }
 }
@@ -330,9 +327,7 @@ a, u {
   .section-tag {
     display: none;
   }
-  .intro-block p {
-    font-size: 1.1rem;
-  }
+
   .qa-block {
     padding: 25px;
   }
