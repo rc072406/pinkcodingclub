@@ -209,7 +209,7 @@
 }
 
 .qa-block--split .qa-split-media {
-  background-color: #fff;
+  background-color: var(--pink-hot);
   padding: 56px 6%;
   display: flex;
   flex-direction: column;
@@ -226,7 +226,15 @@ color: var(--bg-black, #000);
   font-weight: 400;
   text-transform: none;
 }
-
+.decor-quote {
+  font-size: 7rem;
+  line-height: 1;
+  color: var(--bg-black, #000);
+  opacity: 0.2;
+  margin-bottom: -2.5rem;
+  margin-left: -0.5rem;
+  user-select: none;
+}
 .qa-block--split .qa-split-media img,
 .qa-block--split .qa-split-media video {
   width: 100%;
