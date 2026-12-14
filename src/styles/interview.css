@@ -191,7 +191,7 @@
 }
 
 .qa-block--split .qa-split-copy {
-  background-color: var(--soft-pink, #f7bfd8);
+  background-color: var(--soft-pink);
   color: #2b2b2b;
   padding: 56px 6%;
   display: flex;
