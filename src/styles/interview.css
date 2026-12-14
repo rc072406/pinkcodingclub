@@ -303,8 +303,11 @@ a, u {
     margin-bottom: 40px;
   }
  .transcript-section {
-    padding-left: 0;
-    padding-right: 0;
+    width: 100%;
+    max-width: none;
+    margin: 40px 0 0;
+    padding: 0;
+    box-sizing: border-box;
   }
 
  
