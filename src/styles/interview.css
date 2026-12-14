@@ -55,7 +55,6 @@
   max-width: none;
   margin: 0;
   align-items: center;
-  border-bottom: 1px solid var(--border-gray, #333);
   padding-top: 70px;
 }
 
@@ -85,11 +84,6 @@
   padding: 60px 8%;
 }
 
-
-/* Keep hero clean without extra paragraph text below the title */
-.editorial-grid .intro-block {
-  display: none;
-}
 
 /* --- Headline Strip--- */
 .headline-strip {
