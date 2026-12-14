@@ -302,7 +302,10 @@ a, u {
   .article-meta-bar {
     margin-bottom: 40px;
   }
-
+ .transcript-section {
+    padding-left: 0;
+    padding-right: 0;
+  }
 
  
 }
