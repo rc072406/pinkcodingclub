@@ -308,8 +308,8 @@ a, u {
     padding: 0;
     box-sizing: border-box;
   }
-.qa-block {
-  padding: 80px 4% 0 4%;
-}
+.qa-block:not(.qa-block--split) {
+    padding: 80px 4% 0;
+  }
  
 }
