@@ -328,9 +328,7 @@ a, u {
     display: none;
   }
 
-  .qa-block {
-    padding: 25px;
-  }
+ 
 }
 
 @media (max-width: 420px) {
