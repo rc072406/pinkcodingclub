@@ -31,8 +31,7 @@
   color: var(--pink-soft);
 }
 
-.typewriter-header-wrap .typewriter-cta::before {
-  content: "▶";
+.typewriter-header-wrap {
   position: absolute;
   left: 0;
   top: 0;
