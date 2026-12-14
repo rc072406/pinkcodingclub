@@ -309,7 +309,7 @@ a, u {
     box-sizing: border-box;
   }
 .qa-block {
-  padding: 0px;
+  padding: 80px 4% 0 4%;
 }
  
 }
