@@ -91,13 +91,12 @@
   display: none;
 }
 
-/* --- Headline Strip ("The headline act") --- */
+/* --- Headline Strip--- */
 .headline-strip {
   width: 100%;
-  background-color: var(--bg-black, #000);
-  color: #fff;
+  background-color: var(--pink-soft);
+  color: #black;
   padding: 72px 8%;
-  border-bottom: 1px solid var(--border-gray, #333);
 }
 
 .headline-strip-inner {
@@ -108,11 +107,11 @@
 .headline-strip-title {
   font-family: 'Inter', sans-serif;
   font-size: clamp(2rem, 4vw, 3.25rem);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-transform: uppercase;
-  color: #fff;
+  color: var(--bg-black);
   margin: 0 0 20px 0;
 }
 
@@ -120,9 +119,10 @@
   font-family: 'Inter', sans-serif;
   font-size: 1rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--bg-black);
   max-width: 740px;
   margin: 0;
+  text-transform: none;
 }
 
 /* --- Article Details (For standalone intro blocks if used elsewhere) --- */
