@@ -186,10 +186,9 @@
 .qa-block--split .speaker-q {
  color: #2b2b2b;
   font-weight: 700;
-  font-size: clamp(1.35rem, 2.2vw, 2rem);
+  font-size: 1.35rem;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  text-transform: uppercase;
   margin-bottom: 0;
 }
 
@@ -209,17 +208,9 @@ color: var(--bg-black, #000);
   font-size: 1.1rem;
   line-height: 1.75;
   font-weight: 400;
-  text-transform: none;
+
 }
-.decor-quote {
-  font-size: 7rem;
-  line-height: 1;
-  color: var(--bg-black, #000);
-  opacity: 0.2;
-  margin-bottom: -2.5rem;
-  margin-left: -0.5rem;
-  user-select: none;
-}
+
 .qa-block--split .qa-split-media img,
 .qa-block--split .qa-split-media video {
   width: 100%;
