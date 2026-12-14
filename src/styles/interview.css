@@ -138,7 +138,6 @@
 .qa-block {
   padding: 40px;
   position: relative;
-  transition: border-color 0.3s ease;
 }
 
 .speaker-q {
@@ -309,6 +308,8 @@ a, u {
     padding: 0;
     box-sizing: border-box;
   }
-
+.qa-block {
+  padding: 0px;
+}
  
 }
