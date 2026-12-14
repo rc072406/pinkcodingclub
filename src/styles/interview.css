@@ -317,22 +317,8 @@ a, u {
   .article-meta-bar {
     margin-bottom: 40px;
   }
-  .section-tag {
-    display: none;
-  }
+
 
  
 }
 
-@media (max-width: 420px) {
-  .sticky-note {
-    right: 0;
-  }
-}
-
-@media (min-width: 428px) {
-  .card-num {
-    font-size: 1.85rem;
-    padding: 8px 18px 6px 14px;
-  }
-}
