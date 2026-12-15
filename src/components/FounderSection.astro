@@ -1,37 +1,26 @@
 ---
 // src/components/FounderSection.astro
 ---
-<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" rel="stylesheet">
 <section class="founder-section">
-  <div class="casting-sheet">
-    
-    <!-- Top Name -->
-    <h2 class="handwritten title-name">Rachel</h2>
-
-    <!-- Photo & Side Annotation Container -->
-    <div class="photo-wrapper">
+  <div class="founder-container">
+    <div class="photo-col">
       <img 
         src="/images/rachelchen.BSvJgRfL.webp" 
         alt="Rachel Chen - Founder of Pink Coding Club" 
         class="founder-img"
       />
-
-
-      <div class="handwritten note-side">
-        xoxo,<br/>R.C.
-      </div>
     </div>
 
-  
-    <div class="sheet-footer">
-      <div class="handwritten quote-text">
+    <div class="text-col">
+      <blockquote class="quote-text">
         "A girl can do anything AND wear heels!"
-      </div>
-      <div class="handwritten role-tag">
-        founder of Pink Coding Club<br/>+ software developer
+      </blockquote>
+      
+      <div class="signature-block">
+        <p class="sign-off">xoxo,<br/>R.C</p>
+        <p class="role-tag">founder of Pink Coding Club<br/>+ software developer</p>
       </div>
     </div>
-
   </div>
 </section>
 
@@ -44,107 +33,76 @@
   align-items: center;
 }
 
-
-.casting-sheet {
-  background: #fcfcfc;
-  color: #111;
+.founder-container {
   width: 100%;
-  max-width: 540px;
-  padding: 40px 35px;
-  position: relative;
-  box-shadow: 0 15px 40px rgba(228, 30, 129, 0.12);
-  border-radius: 2px;
+  max-width: 960px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 60px;
+  align-items: center;
 }
 
-
-.handwritten {
-  font-family: 'Reenie Beanie', cursive;
-  color: #111111;
-  line-height: 0.95;
-  user-select: none;
-}
-
-/* Top Title - "Rachel" */
-.title-name {
-  font-size: clamp(3.8rem, 8vw, 5.5rem);
-  margin: 0 0 10px 5px;
-  font-weight: 400;
-  transform: rotate(-1.5deg);
-  letter-spacing: 1px;
-}
-
-/* Photo & Layout */
-.photo-wrapper {
-  position: relative;
+.photo-col {
   width: 100%;
-  margin-bottom: 25px;
 }
 
 .founder-img {
-  width: 85%;
+  width: 100%;
   height: auto;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   display: block;
-  border: 1px solid #e2e2e2;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  border-radius: 4px;
 }
 
-
-.note-side {
-  position: absolute;
-  right: 0;
-  top: 15%;
-  font-size: clamp(2rem, 5vw, 3rem);
-  transform: rotate(5deg);
-  text-align: right;
-  line-height: 1;
-}
-
-
-.sheet-footer {
+.text-col {
+  color: var(--soft-pink);
   display: flex;
   flex-direction: column;
-  gap: 15px;
-  margin-top: 10px;
+  gap: 28px;
 }
 
 .quote-text {
-  font-size: clamp(2.2rem, 5vw, 3.2rem);
-  transform: rotate(-1deg);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
   margin: 0;
-  word-break: break-word;
+}
+
+.signature-block {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sign-off,
+.role-tag {
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+  margin: 0;
+}
+
+.sign-off {
+  font-weight: 500;
 }
 
 .role-tag {
-  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
-  text-align: right;
-  transform: rotate(1.5deg);
-  color: #222;
-  line-height: 1.05;
+  opacity: 0.85;
 }
 
-/* Responsive tweaking */
-@media (max-width: 600px) {
-  .casting-sheet {
-    padding: 25px 20px 30px;
+@media (max-width: 768px) {
+  .founder-section {
+    padding: 64px 5%;
   }
-  
+
+  .founder-container {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
   .founder-img {
-    width: 100%;
-  }
-
-  .note-side {
-    position: relative;
-    right: auto;
-    top: auto;
-    text-align: left;
-    margin: 10px 0;
-    transform: rotate(2deg);
-  }
-
-  .role-tag {
-    text-align: left;
+    max-width: 440px;
   }
 }
 </style>
