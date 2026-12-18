@@ -263,7 +263,6 @@ color: var(--bg-black, #000);
 }
 
 a, u {
-  text-decoration: none;
   color: inherit;
 }
 
