@@ -21,7 +21,14 @@ const mainArticle = {
   ],
   link: "/stories/claire-davison"
 };
-
+const secondaryArticle = {
+  category: "Interview / Feature",
+  byline: "By The Icon Archive",
+  title: "Pippi Longstocking is Coming Into P.C.C. World",
+  excerpt: "Tami Erin is the freckled faced redhaired girl we oughta know.",
+  image: "/images/tamierin.webp",
+  link: "/stories/tami-erin"
+};
 const sideInterviews: SideInterview[] = [
   {
     date: "October 19, 2026",
@@ -82,7 +89,29 @@ const sideInterviews: SideInterview[] = [
         <p class="feature-excerpt">{mainArticle.excerpt}</p>
       </header>
     </article>
+<!-- SECOND LEFT ARTICLE (SINGLE STATIC PHOTO) -->
+    <article class="main-feature secondary-feature">
+      <a href={secondaryArticle.link} class="feature-link">
+        <div class="single-photo-frame">
+          <img
+            src={secondaryArticle.image}
+            alt={secondaryArticle.title}
+            class="single-photo-img"
+          />
+        </div>
+      </a>
 
+      <header class="feature-header">
+        <div class="meta-tag">
+          <span>{secondaryArticle.category}</span>
+          <span>{secondaryArticle.byline}</span>
+        </div>
+        <h2 class="feature-title">
+          <a href={secondaryArticle.link}>{secondaryArticle.title}</a>
+        </h2>
+        <p class="feature-excerpt">{secondaryArticle.excerpt}</p>
+      </header>
+    </article>
     <!-- RIGHT SIDEBAR INTERVIEWS -->
     <aside class="sidebar-feed">
       {sideInterviews.map((item) => (
@@ -301,7 +330,25 @@ const sideInterviews: SideInterview[] = [
     display: block;
    
   }
+.secondary-feature {
+    margin-top: 56px;
+    padding-top: 48px;
+  }
 
+  .single-photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #111;
+    overflow: hidden;
+  }
+
+  .single-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
 
 
   /* RESPONSIVE DESIGN */
