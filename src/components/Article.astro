@@ -1,5 +1,5 @@
 ---
-// src/components/Article.astro 
+// src/components/Article.astro
 
 interface SideInterview {
   date: string;
@@ -21,6 +21,7 @@ const mainArticle = {
   ],
   link: "/stories/claire-davison"
 };
+
 const secondaryArticle = {
   category: "Interview / Feature",
   byline: "By The Icon Archive",
@@ -29,6 +30,7 @@ const secondaryArticle = {
   image: "/images/tamierin.webp",
   link: "/stories/tami-erin"
 };
+
 const sideInterviews: SideInterview[] = [
   {
     date: "October 19, 2026",
@@ -51,7 +53,6 @@ const sideInterviews: SideInterview[] = [
     image: "/images/akinatb.webp",
     link: "/stories/akina-tb"
   },
-
   {
     date: "September 24, 2026",
     title: "Interview with The Vampire",
@@ -64,54 +65,59 @@ const sideInterviews: SideInterview[] = [
 
 <layout class="editorial-page">
   <main class="editorial-container">
-    <!-- LEFT MAIN ARTICLE -->
-    <article class="main-feature">
-      <a href={mainArticle.link} class="feature-link">
-        <div class="image-slideshow" id="slideshow">
-          {mainArticle.images.map((src, index) => (
-            <img 
-              src={src} 
-              alt={`${mainArticle.title} - photo ${index + 1}`} 
-              class={`slide-img ${index === 0 ? 'active' : ''}`}
+    <!-- LEFT COLUMN (BOTH ARTICLES STACKED) -->
+    <div class="left-column">
+      <!-- FIRST MAIN ARTICLE -->
+      <article class="main-feature">
+        <a href={mainArticle.link} class="feature-link">
+          <div class="image-slideshow" id="slideshow">
+            {mainArticle.images.map((src, index) => (
+              <img
+                src={src}
+                alt={`${mainArticle.title} - photo ${index + 1}`}
+                class={`slide-img ${index === 0 ? 'active' : ''}`}
+              />
+            ))}
+          </div>
+        </a>
+
+        <header class="feature-header">
+          <div class="meta-tag">
+            <span>{mainArticle.category}</span>
+            <span>{mainArticle.byline}</span>
+          </div>
+          <h1 class="feature-title">
+            <a href={mainArticle.link}>{mainArticle.title}</a>
+          </h1>
+          <p class="feature-excerpt">{mainArticle.excerpt}</p>
+        </header>
+      </article>
+
+      <!-- SECOND LEFT ARTICLE (SINGLE STATIC PHOTO) -->
+      <article class="main-feature secondary-feature">
+        <a href={secondaryArticle.link} class="feature-link">
+          <div class="single-photo-frame">
+            <img
+              src={secondaryArticle.image}
+              alt={secondaryArticle.title}
+              class="single-photo-img"
             />
-          ))}
-        </div>
-      </a>
+          </div>
+        </a>
 
-      <header class="feature-header">
-        <div class="meta-tag">
-          <span>{mainArticle.category}</span>
-          <span>{mainArticle.byline}</span>
-        </div>
-        <h1 class="feature-title">
-          <a href={mainArticle.link}>{mainArticle.title}</a>
-        </h1>
-        <p class="feature-excerpt">{mainArticle.excerpt}</p>
-      </header>
-    </article>
-<!-- SECOND LEFT ARTICLE (SINGLE STATIC PHOTO) -->
-    <article class="main-feature secondary-feature">
-      <a href={secondaryArticle.link} class="feature-link">
-        <div class="single-photo-frame">
-          <img
-            src={secondaryArticle.image}
-            alt={secondaryArticle.title}
-            class="single-photo-img"
-          />
-        </div>
-      </a>
+        <header class="feature-header">
+          <div class="meta-tag">
+            <span>{secondaryArticle.category}</span>
+            <span>{secondaryArticle.byline}</span>
+          </div>
+          <h2 class="feature-title">
+            <a href={secondaryArticle.link}>{secondaryArticle.title}</a>
+          </h2>
+          <p class="feature-excerpt">{secondaryArticle.excerpt}</p>
+        </header>
+      </article>
+    </div>
 
-      <header class="feature-header">
-        <div class="meta-tag">
-          <span>{secondaryArticle.category}</span>
-          <span>{secondaryArticle.byline}</span>
-        </div>
-        <h2 class="feature-title">
-          <a href={secondaryArticle.link}>{secondaryArticle.title}</a>
-        </h2>
-        <p class="feature-excerpt">{secondaryArticle.excerpt}</p>
-      </header>
-    </article>
     <!-- RIGHT SIDEBAR INTERVIEWS -->
     <aside class="sidebar-feed">
       {sideInterviews.map((item) => (
@@ -156,9 +162,8 @@ const sideInterviews: SideInterview[] = [
 
 <style>
   :root {
-    --bg-black: #000000;
+ 
     --text-white: #ffffff;
-    --pink-soft: #facee2;
     --border-subtle: #222222;
     --text-muted: #888888;
   }
@@ -169,7 +174,7 @@ const sideInterviews: SideInterview[] = [
     color: var(--text-white);
     min-height: 100vh;
     font-family: 'Inter', sans-serif;
-    text-transform:none;
+    text-transform: none;
   }
 
   .editorial-container {
@@ -179,6 +184,12 @@ const sideInterviews: SideInterview[] = [
     display: grid;
     grid-template-columns: 2.2fr 1fr;
     gap: 48px;
+  }
+
+  .left-column {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
   }
 
   /* --- LEFT MAIN ARTICLE --- */
@@ -235,7 +246,7 @@ const sideInterviews: SideInterview[] = [
     line-height: 1.05;
     letter-spacing: -0.02em;
     margin: 0 0 16px 0;
- text-transform:none;
+    text-transform: none;
   }
 
   .feature-title a {
@@ -255,6 +266,27 @@ const sideInterviews: SideInterview[] = [
     max-width: 800px;
     margin: 0;
     opacity: 0.9;
+  }
+
+  .secondary-feature {
+    margin-top: 56px;
+    padding-top: 48px;
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  .single-photo-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: #111;
+    overflow: hidden;
+  }
+
+  .single-photo-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
 
   /* --- RIGHT SIDEBAR FEED --- */
@@ -316,7 +348,7 @@ const sideInterviews: SideInterview[] = [
     margin: 0 0 16px 0;
   }
 
-.sidebar-thumb-wrapper {
+  .sidebar-thumb-wrapper {
     display: block;
     width: 100%;
     height: auto;
@@ -326,30 +358,9 @@ const sideInterviews: SideInterview[] = [
 
   .sidebar-thumb {
     width: 100%;
-    height: auto; 
-    display: block;
-   
-  }
-.secondary-feature {
-    margin-top: 56px;
-    padding-top: 48px;
-  }
-
-  .single-photo-frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 4 / 5;
-    background-color: #111;
-    overflow: hidden;
-  }
-
-  .single-photo-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    height: auto;
     display: block;
   }
-
 
   /* RESPONSIVE DESIGN */
   @media (max-width: 960px) {
