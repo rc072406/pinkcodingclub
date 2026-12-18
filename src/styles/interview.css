@@ -12,6 +12,7 @@
   margin-left: 2px;
   animation: blink 1s infinite;
   vertical-align: middle;
+  text-decoration: none;
 }
 
 @keyframes blink {
@@ -28,6 +29,7 @@
   line-height: 1.1;
   letter-spacing: -1px;
   color: var(--pink-soft);
+  text-decoration: none;
 }
 
 
