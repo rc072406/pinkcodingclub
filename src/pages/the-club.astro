@@ -14,12 +14,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <h1 class="title">The Exclusive Club</h1>
       <p class="subtitle">limited release</p>
       
-      <!-- The form doesn't submit anywhere yet, it just prevents default reload -->
-      <form class="password-form" onsubmit="event.preventDefault();">
+      <form class="password-form" id="password-form">
         <input 
           type="password" 
           placeholder="ENTER PASSWORD" 
           class="password-input" 
+          id="password-input"
           autocomplete="off"
         />
         <button type="submit" class="submit-btn" aria-label="Submit Password">
@@ -30,6 +30,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </div>
 
 </BaseLayout>
+
+<script>
+// HEY right over here ;)) 
+  const form = document.getElementById('password-form') as HTMLFormElement;
+  const input = document.getElementById('password-input') as HTMLInputElement;
+
+  const PASSWORD = "pink";
+  const INVITE_URL = "https://www.instagram.com/j/P-LqUIans8GQinz7/";
+
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    
+    if (input.value.trim().toLowerCase() === PASSWORD) {
+      window.location.href = INVITE_URL;
+    } else {
+      input.value = '';
+      input.focus();
+    }
+  });
+</script>
 
 <style>
 
